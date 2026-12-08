@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>VEGAS | فروشگاه کیف</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--ink:#191919;--muted:#777;--gold:#c7a56a;--cream:#f7f5f0;--line:#e9e5dc}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn, sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{background:#171717;color:#eee;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.2px}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-family:Arial,sans-serif;font-size:28px;font-weight:800;letter-spacing:3px}.logo span{color:var(--gold)}
+nav{display:flex;gap:28px;font-size:13px;color:#444}.actions{display:flex;gap:10px;align-items:center}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:50%;width:39px;height:39px}
+.cartcount{font-size:11px;background:var(--gold);border-radius:20px;padding:2px 7px;margin-right:3px}
+.hero{margin:26px auto 0;width:90%;min-height:440px;border-radius:5px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:#eee}
+.hero-copy{padding:65px 9%;display:flex;flex-direction:column;justify-content:center;background:#f2eee7}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#92764a;font-weight:700}.hero h1{font-size:clamp(32px,4vw,54px);line-height:1.5;margin:13px 0}.hero p{color:#666;line-height:2;font-size:14px;max-width:400px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#1b1b1b;color:#fff;padding:13px 25px;border:0;border-radius:2px;font-size:13px;width:max-content;margin-top:18px}.btn:hover{background:#9b7b4b}
+.hero-img{background:url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85') center/cover;min-height:380px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:88%;margin:30px auto 70px;text-align:center}
+.feature{padding:17px;border-bottom:1px solid var(--line);font-size:12px;color:#555}.feature b{display:block;color:#222;font-size:13px;margin-bottom:5px}
+section.products{width:88%;margin:0 auto 80px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.sectionhead h2{font-size:25px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:white;padding:8px 16px;font-size:12px;border-radius:30px}.filter.active,.filter:hover{background:#1b1b1b;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{min-width:0}.photo{position:relative;background:#f4f1eb;aspect-ratio:4/5;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.product:hover img{transform:scale(1.04)}.tag{position:absolute;top:12px;right:12px;background:#fff;padding:5px 9px;font-size:10px}.pname{font-size:14px;margin:12px 0 4px}.meta{display:flex;justify-content:space-between;align-items:center}.price{font-weight:700;font-size:13px}.add{border:1px solid var(--ink);background:#fff;padding:7px 12px;font-size:11px}.add:hover{background:var(--ink);color:white}
+.banner{width:88%;margin:0 auto 80px;background:#1d1d1d;color:#fff;padding:38px 7%;display:flex;justify-content:space-between;align-items:center}.banner h3{font-size:24px;margin:0}.banner p{font-size:12px;color:#ccc;margin-bottom:0}
+footer{background:#f6f4ef;padding:45px 6% 20px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footlogo{font-size:24px;font-weight:800;letter-spacing:3px}footer p,footer a{font-size:12px;color:#666;line-height:2}.foothead{font-weight:700;font-size:13px;margin-bottom:12px}.copyright{grid-column:1/-1;border-top:1px solid #ddd;padding-top:15px;text-align:center;font-size:11px;color:#777}
+.overlay{position:fixed;inset:0;background:#0007;z-index:10;display:none}.drawer{position:absolute;left:0;top:0;height:100%;width:min(420px,92vw);background:white;padding:24px;overflow:auto}.drawer.show,.overlay.show{display:block}.drawerhead{display:flex;justify-content:space-between;align-items:center}.cartitem{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.cartitem img{width:75px;height:85px;object-fit:cover}.cartitem small{display:block;color:#777}.total{display:flex;justify-content:space-between;margin-top:22px;font-weight:700}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr}.hero-img{min-height:260px;grid-row:1}.hero-copy{padding:35px 8%}.grid{grid-template-columns:repeat(2,1fr);gap:16px}.features{margin-bottom:45px}.banner{display:block}.banner .btn{margin-top:20px}footer{grid-template-columns:1fr 1fr}footer>div:first-child{grid-column:1/-1}}
+@media(max-width:420px){header{padding:0 4%;height:68px}.logo{font-size:24px}.hero{width:94%;margin-top:12px}.features,section.products,.banner{width:92%}.sectionhead h2{font-size:21px}.grid{gap:12px}.pname{font-size:12px}.add{padding:6px 8px}.price{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="top">ارسال سفارش‌ها به سراسر کشور | تجربه‌ای متفاوت از انتخاب کیف</div>
+<header>
+  <a class="logo" href="#">VEGAS<span>.</span></a>
+  <nav><a href="#home">خانه</a><a href="#products">فروشگاه</a><a href="#about">درباره وگاس</a><a href="#contact">تماس با ما</a></nav>
+  <div class="actions"><button class="iconbtn" aria-label="سبد خرید" onclick="openCart()">♧ <span class="cartcount" id="count">0</span></button></div>
+</header>
+<main id="home">
+  <div class="hero">
+    <div class="hero-copy"><span class="eyebrow">VEGAS COLLECTION</span><h1>استایل تو،<br>امضای توست.</h1><p>انتخابی شیک برای هر روز و هر قرار. مجموعه‌ای از کیف‌های منتخب با طراحی مدرن و جزئیات چشم‌نواز.</p><a class="btn" href="#products">مشاهده مجموعه</a></div>
+    <div class="hero-img" role="img" aria-label="کیف زنانه"></div>
+  </div>
+  <div class="features"><div class="feature">✦<b>انتخاب‌های خاص</b>مدل‌های منتخب و به‌روز</div><div class="feature">◇<b>خرید آسان</b>سفارش ساده و سریع</div><div class="feature">↗<b>پشتیبانی مشتریان</b>همراه شما در انتخاب</div></div>
+  <section class="products" id="products">
+    <div class="sectionhead"><div><span class="eyebrow">THE COLLECTION</span><h2>محصولات وگاس</h2><p>مدل مورد علاقه‌ات را پیدا کن</p></div></div>
+    <div class="filters"><button class="filter active" onclick="filterProducts('همه',this)">همه</button><button class="filter" onclick="filterProducts('دوشی',this)">کیف دوشی</button><button class="filter" onclick="filterProducts('دستی',this)">کیف دستی</button><button class="filter" onclick="filterProducts('روزمره',this)">روزمره</button></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+  <div class="banner" id="about"><div><span class="eyebrow">A LITTLE MORE VEGAS</span><h3>جزئیاتی که دیده می‌شوند.</h3><p>وگاس؛ همراه انتخاب‌های روزمره و لحظه‌های خاص شما.</p></div><a class="btn" href="#products">خرید از مجموعه</a></div>
+</main>
+<footer id="contact">
+ <div><div class="footlogo">VEGAS.</div><p>فروشگاه کیف وگاس؛ انتخابی مدرن برای استایلی متمایز.</p></div>
+ <div><div class="foothead">دسترسی سریع</div><p><a href="#home">صفحه اصلی</a><br><a href="#products">محصولات</a><br><a href="#about">درباره ما</a></p></div>
+ <div><div class="foothead">ارتباط با ما</div><p>اینستاگرام: آدرس شما<br>تلفن: شماره تماس شما<br>پاسخگویی: هر روز</p></div>
+ <div class="copyright">© VEGAS — تمامی حقوق محفوظ است.</div>
+</footer>
+<div class="overlay" id="overlay" onclick="closeCart()"><div class="drawer" onclick="event.stopPropagation()"><div class="drawerhead"><h3>سبد خرید</h3><button class="iconbtn" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>جمع کل</span><span id="total">۰ تومان</span></div><button class="btn" style="width:100%" onclick="checkout()">ثبت سفارش</button><p style="font-size:11px;color:#888;line-height:2">این نسخه نمایشی است؛ برای فعال‌شدن ثبت سفارش، شماره واتساپ یا درگاه پرداخت باید تنظیم شود.</p></div></div>
+<script>
+const products=[
+ {id:1,name:'کیف دوشی کلاسیک',cat:'دوشی',price:1250000,img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80',tag:'پرفروش'},
+ {id:2,name:'کیف دستی مینیمال',cat:'دستی',price:1480000,img:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80',tag:'جدید'},
+ {id:3,name:'کیف روزمره شهری',cat:'روزمره',price:980000,img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80',tag:''},
+ {id:4,name:'کیف دوشی ظریف',cat:'دوشی',price:1120000,img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80',tag:''}
+];
+let cart=JSON.parse(localStorage.getItem('vegas-cart')||'[]');
+const money=n=>n.toLocaleString('fa-IR')+' تومان';
+function render(list=products){document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="product"><div class="photo"><img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80'">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="pname">${p.name}</div><div class="meta"><span class="price">${money(p.price)}</span><button class="add" onclick="addCart(${p.id})">افزودن +</button></div></article>`).join('')}
+function filterProducts(cat,el){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));el.classList.add('active');render(cat==='همه'?products:products.filter(p=>p.cat===cat))}
+function save(){localStorage.setItem('vegas-cart',JSON.stringify(cart));document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);renderCart()}
+function addCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save()}
+function openCart(){document.getElementById('overlay').classList.add('show')}
+function closeCart(){document.getElementById('overlay').classList.remove('show')}
+function renderCart(){let box=document.getElementById('cartItems');box.innerHTML=cart.length?cart.map(x=>{let p=products.find(p=>p.id===x.id);return `<div class="cartitem"><img src="${p.img}"><div><b>${p.name}</b><small>${money(p.price)} × ${x.qty}</small><button class="filter" onclick="removeItem(${p.id})">حذف</button></div></div>`}).join(''):'<p>سبد خرید شما خالی است.</p>';document.getElementById('total').textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save()}
+function checkout(){if(!cart.length){alert('سبد خرید خالی است');return}alert('برای نهایی‌کردن سفارش، شماره تماس/واتساپ فروشگاه و روش پرداخت باید در سایت تنظیم شود.');}
+save();render();
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f6;color:#171614;font-family:Vazirmatn,Tahoma,sans-serif}
+.topbar{background:#171614;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:28px;font-weight:800;color:white;text-decoration:none}
+.brand span{color:#c8a76a}
+nav a{color:white;text-decoration:none;margin:10px}
+button,.gold{background:#c8a76a;color:#171614;border:0;padding:12px 20px;border-radius:4px;cursor:pointer}
+.hero{background:#1b1a18;color:white;padding:80px 10%;min-height:400px}
+.hero h1{font-size:48px}
+.hero h1 em{color:#c8a76a;font-style:normal}
+.section-head{padding:40px 8%;display:flex;justify-content:space-between}
+.product-grid{padding:20px 8%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{background:white;padding:18px;border:1px solid #eee}
+.product-img{height:200px;background:#e9e2d6;display:grid;place-items:center}
+.product h3{font-size:18px}
+.about{text-align:center;background:#f5f1e9;padding:60px}
+footer{text-align:center;background:#171614;color:white;padding:25px}
+@media(max-width:650px){.product-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:35px}}

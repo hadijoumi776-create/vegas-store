@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,30 +10,50 @@
 <body>
 
 <header class="topbar">
-<a class="brand" href="#">VEGAS<span>.</span></a>
-<nav><a href="#products">محصولات</a></nav>
-<button onclick="alert('سبد خرید شما')">سبد خرید <b id="cartCount">0</b></button>
+  <a class="brand" href="#">VEGAS<span>.</span></a>
+  <nav><a href="#products">محصولات</a></nav>
+  <button onclick="openCart()">
+    سبد خرید <b id="cartCount">0</b>
+  </button>
 </header>
 
 <section class="hero">
-<h1>استایل تو، <em>امضای توست.</em></h1>
-<p>انتخابی خاص از کیف‌های شیک و زیبا</p>
-<a class="gold" href="#products">مشاهده محصولات</a>
+  <h1>استایل تو، <em>امضای توست.</em></h1>
+  <p>انتخابی خاص از کیف‌های شیک و زیبا</p>
+  <a class="gold" href="#products">مشاهده محصولات</a>
 </section>
 
 <section class="section-head" id="products">
-<h2>محصولات منتخب VEGAS</h2>
+  <h2>محصولات منتخب VEGAS</h2>
 </section>
 
 <section id="productGrid" class="product-grid"></section>
 
+<!-- پنجره سبد خرید -->
+<div id="cartModal" style="display:none;">
+  <div class="cart-content">
+    <button onclick="closeCart()">بستن ×</button>
+    <h2>سبد خرید من</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      مبلغ کل:
+      <strong id="cartTotal">۰ تومان</strong>
+    </div>
+  </div>
+</div>
+
 <section class="about">
-<h2>درباره VEGAS</h2>
-<p>زیبایی در جزئیات است.</p>
+  <h2>درباره VEGAS</h2>
+  <p>زیبایی در جزئیات است.</p>
 </section>
 
-<footer>© VEGAS فروشگاه آنلاین کیف</footer> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>© VEGAS فروشگاه آنلاین کیف</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>

@@ -401,7 +401,6 @@ function editProduct(id) {
   document.getElementById("productPrice").value = p.price;
   document.getElementById("productCategory").value = p.category || "";
   document.getElementById("productDescription").value = p.description || "";
-  document.getElementById("productImage").value = p.image_url || "";
 
   document.getElementById("saveProduct").dataset.editing = id;
   document.getElementById("saveProduct").innerText = "ذخیره ویرایش";

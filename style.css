@@ -18,3 +18,54 @@ button,.gold{background:#c8a76a;color:#171614;border:0;padding:12px 20px;border-
 .about{text-align:center;background:#f5f1e9;padding:60px}
 footer{text-align:center;background:#171614;color:white;padding:25px}
 @media(max-width:650px){.product-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:35px}}
+
+/* VEGAS Shopping Cart */
+
+#cartModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0,0,0,0.65);
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.cart-content {
+  background: #fff;
+  color: #222;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px #0003;
+}
+
+.cart-content h2 {
+  margin-top: 15px;
+}
+
+.cart-content button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 14px;
+  margin: 4px;
+  cursor: pointer;
+  background: #222;
+  color: white;
+}
+
+.cart-total {
+  border-top: 2px solid #ddd;
+  margin-top: 20px;
+  padding-top: 18px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#cartCount {
+  background: #c49a54;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 50%;
+}

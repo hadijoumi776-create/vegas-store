@@ -232,8 +232,116 @@ async function loginAdmin() {
   message.innerText = "با موفقیت وارد شدید.";
 }
 
+
 async function saveProduct() {
   if (!isAdmin) return;
+
+  const name = document.getElementById("productName").value.trim();
+  const price = Number(document.getElementById("productPrice").value);
+  const category = document.getElementById("productCategory").value.trim();
+  const description = document.getElementById("productDescription").value.trim();
+  const imageFile = document.getElementById("productImage").files[0];
+  const message = document.getElementById("saveMessage");
+
+  if (!name || !Number.isSafeInteger(price) || price < 0) {
+    message.innerText = "نام و قیمت معتبر وارد کنید.";
+    return;
+  }
+
+  if (imageFile) {
+    if (!imageFile.type.startsWith("image/")) {
+      message.innerText = "لطفاً فقط عکس انتخاب کنید.";
+      return;
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+      message.innerText = "حجم عکس نباید بیشتر از ۵ مگابایت باشد.";
+      return;
+    }
+  }
+
+  const button = document.getElementById("saveProduct");
+  const editingId = button.dataset.editing;
+
+  const existingProduct = products.find(p => p.id === editingId);
+  let image_url = existingProduct?.image_url || null;
+
+  button.disabled = true;
+  message.innerText = "در حال ذخیره محصول...";
+
+  try {
+    if (imageFile) {
+      const extension = ({
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+        "image/gif": "gif"
+      })[imageFile.type];
+
+      if (!extension) {
+        message.innerText = "فرمت عکس باید JPG، PNG، WEBP یا GIF باشد.";
+        return;
+      }
+
+      const filePath =
+        Date.now() + "-" +
+        Math.random().toString(36).slice(2) +
+        "." + extension;
+
+      const { error: uploadError } = await supabaseClient
+        .storage
+        .from("product-images")
+        .upload(filePath, imageFile, {
+          cacheControl: "3600",
+          contentType: imageFile.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = supabaseClient
+        .storage
+        .from("product-images")
+        .getPublicUrl(filePath);
+
+      image_url = data.publicUrl;
+    }
+
+    const values = {
+      name,
+      price,
+      category,
+      description,
+      image_url
+    };
+
+    let result;
+
+    if (editingId) {
+      result = await supabaseClient
+        .from("products")
+        .update(values)
+        .eq("id", editingId);
+    } else {
+      result = await supabaseClient
+        .from("products")
+        .insert(values);
+    }
+
+    if (result.error) throw result.error;
+
+    message.innerText = "محصول با موفقیت ذخیره شد.";
+    clearForm();
+    await showProducts();
+
+  } catch (error) {
+    message.innerText = "خطا: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+{
+ 
 
   const name = document.getElementById("productName").value.trim();
   const price = Number(document.getElementById("productPrice").value);

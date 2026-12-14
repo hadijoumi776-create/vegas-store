@@ -507,5 +507,68 @@ checkAdmin();
 supabaseClient.auth.onAuthStateChange(() => {
   setTimeout(checkAdmin, 0);
 });
+async function submitOrder() {
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const description = document.getElementById("orderDescription").value.trim();
+  const message = document.getElementById("orderMessage");
 
+  if (!name || !phone || !address) {
+    message.innerText = "لطفاً نام، شماره موبایل و آدرس را وارد کنید.";
+    return;
+  }
+
+  if (cart.length === 0) {
+    message.innerText = "سبد خرید شما خالی است.";
+    return;
+  }
+
+  const items = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    return {
+      id: item.id,
+      name: product?.name || "محصول",
+      price: Number(product?.price || 0),
+      quantity: item.quantity
+    };
+  });
+
+  const total = items.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  message.innerText = "در حال ثبت سفارش...";
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .insert([{
+      customer_name: name,
+      phone: phone,
+      address: address,
+      description: description,
+      items: items,
+      total: total,
+      status: "pending"
+    }])
+    .select();
+
+  if (error) {
+    console.error(error);
+    message.innerText = "ثبت سفارش انجام نشد. دوباره تلاش کنید.";
+    return;
+  }
+
+  cart = [];
+  saveCart();
+  updateCartCount();
+  renderCart();
+
+  document.getElementById("customerName").value = "";
+  document.getElementById("customerPhone").value = "";
+  document.getElementById("customerAddress").value = "";
+  document.getElementById("orderDescription").value = "";
+
+  message.innerText = "سفارش شما با موفقیت ثبت شد.";
+}
  

@@ -78,17 +78,120 @@ async function showProducts() {
   }).join("");
 }
 
-function addCart(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
+function saveCart() {
+  localStorage.setItem("vegasCart", JSON.stringify(cart));
+  updateCartCount();
+}
 
-  cart.push(p);
-
+function updateCartCount() {
   const count = document.getElementById("cartCount");
-  if (count) count.innerText = cart.length;
+  if (!count) return;
 
+  count.innerText = cart.reduce(
+    (sum, item) => sum + item.quantity, 0
+  );
+}
+
+function addCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ id, quantity: 1 });
+  }
+
+  saveCart();
   alert("محصول به سبد خرید اضافه شد");
 }
+
+function openCart() {
+  document.getElementById("cartModal").style.display = "block";
+  renderCart();
+}
+
+function closeCart() {
+  document.getElementById("cartModal").style.display = "none";
+}
+
+function changeCart(id, amount) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(x => x.id !== id);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const totalElement = document.getElementById("cartTotal");
+
+  if (!container || !totalElement) return;
+
+  if (cart.length === 0) {
+    container.innerHTML = "سبد خرید شما خالی است.";
+    totalElement.innerText = "۰ تومان";
+    return;
+  }
+
+  let total = 0;
+
+  container.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return "";
+
+    const subtotal = Number(product.price) * item.quantity;
+    total += subtotal;
+
+    return `
+      <div style="border-bottom:1px solid #ddd;padding:12px 0">
+        <strong>${escapeHTML(product.name)}</strong>
+        <p>${money(product.price)} تومان</p>
+        <button onclick="changeCart('${item.id}', -1)">−</button>
+        <span>${item.quantity}</span>
+        <button onclick="changeCart('${item.id}', 1)">+</button>
+        <button onclick="removeCart('${item.id}')">حذف</button>
+        <p>جمع: ${money(subtotal)} تومان</p>
+      </div>
+    `;
+  }).join("");
+
+  totalElement.innerText = money(total) + " تومان";
+}
+
+try {
+  const savedCart = JSON.parse(
+    localStorage.getItem("vegasCart") || "[]"
+  );
+
+  if (Array.isArray(savedCart)) {
+    cart = savedCart.filter(item =>
+      item &&
+      typeof item.id === "string" &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0
+    );
+  }
+} catch {
+  cart = [];
+}
+
+updateCartCount();
 
 function createAdminPanel() {
   if (document.getElementById("vegasAdmin")) return;

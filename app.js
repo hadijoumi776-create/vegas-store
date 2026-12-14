@@ -1,5 +1,4 @@
 
-
 const supabaseClient = window.supabase.createClient(
   window.SUPABASE_URL,
   window.SUPABASE_KEY
@@ -7,17 +6,25 @@ const supabaseClient = window.supabase.createClient(
 
 let products = [];
 let cart = [];
+let isAdmin = false;
 
 const money = n => Number(n).toLocaleString("fa-IR");
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function safeImage(url) {
+  try {
+    const parsed = new URL(url);
+    return ["https:", "http:"].includes(parsed.protocol)
+      ? parsed.href : "";
+  } catch {
+    return "";
+  }
 }
 
 async function showProducts() {
@@ -32,40 +39,50 @@ async function showProducts() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    grid.innerHTML = "خطا در دریافت محصولات. اتصال دیتابیس را بررسی کنید.";
+    grid.innerHTML = "خطا در دریافت محصولات";
     console.error(error);
     return;
   }
 
   products = data || [];
 
-  if (products.length === 0) {
-    grid.innerHTML = "هنوز محصولی به فروشگاه اضافه نشده است.";
+  if (!products.length) {
+    grid.innerHTML = "هنوز محصولی برای نمایش وجود ندارد.";
     return;
   }
 
-  grid.innerHTML = products.map(p => `
-    <div class="product">
-      <div class="product-img">
-        ${p.image_url
-          ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" style="width:100%;height:180px;object-fit:cover;">`
-          : "👜"}
+  grid.innerHTML = products.map(p => {
+    const img = safeImage(p.image_url);
+
+    return `
+      <div class="product">
+        <div class="product-img">
+          ${img
+            ? `<img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}" style="width:100%;height:180px;object-fit:cover;">`
+            : "👜"}
+        </div>
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>${escapeHTML(p.category || "")}</p>
+        <strong>${money(p.price)} تومان</strong>
+        <button onclick="addCart('${p.id}')">
+          افزودن به سبد
+        </button>
+        ${isAdmin ? `
+          <div style="margin-top:10px">
+            <button onclick="editProduct('${p.id}')">ویرایش</button>
+            <button onclick="deleteProduct('${p.id}')">حذف</button>
+          </div>
+        ` : ""}
       </div>
-      <h3>${escapeHTML(p.name)}</h3>
-      <p>${escapeHTML(p.category || "")}</p>
-      <strong>${money(p.price)} تومان</strong>
-      <button onclick="addCart('${escapeHTML(p.id)}')">
-        افزودن به سبد
-      </button>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function addCart(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
+  const p = products.find(x => x.id === id);
+  if (!p) return;
 
-  cart.push(product);
+  cart.push(p);
 
   const count = document.getElementById("cartCount");
   if (count) count.innerText = cart.length;
@@ -73,4 +90,258 @@ function addCart(id) {
   alert("محصول به سبد خرید اضافه شد");
 }
 
-showProducts();
+function createAdminPanel() {
+  if (document.getElementById("vegasAdmin")) return;
+
+  document.body.insertAdjacentHTML("beforeend", `
+    <style>
+      #vegasAdmin {
+        position:fixed;bottom:18px;left:18px;z-index:9999;
+        font-family:inherit;
+      }
+      #vegasAdmin button {
+        cursor:pointer;padding:10px 15px;margin:4px;
+        border:0;border-radius:8px;background:#222;
+        color:white;
+      }
+      #vegasAdmin .admin-box {
+        display:none;position:fixed;inset:5%;
+        max-width:500px;margin:auto;overflow:auto;
+        background:white;color:#222;padding:20px;
+        border-radius:14px;box-shadow:0 0 0 100vmax #0009;
+        height:max-content;max-height:90vh;
+      }
+      #vegasAdmin input {
+        display:block;width:100%;box-sizing:border-box;
+        padding:12px;margin:9px 0;border:1px solid #ccc;
+        border-radius:7px;
+      }
+      #vegasAdmin .admin-box button {
+        background:#222;color:white;
+      }
+      #vegasAdmin .admin-box .close {
+        background:#777;
+      }
+    </style>
+
+    <div id="vegasAdmin">
+      <button id="adminOpen">ورود مدیر</button>
+
+      <div class="admin-box" id="adminBox">
+        <button class="close" id="adminClose">بستن</button>
+        <h2>مدیریت فروشگاه VEGAS</h2>
+
+        <div id="loginArea">
+          <h3>ورود مدیر</h3>
+          <input id="adminEmail" type="email" placeholder="ایمیل مدیر">
+          <input id="adminPassword" type="password" placeholder="رمز عبور">
+          <button id="loginButton">ورود</button>
+          <p id="adminMessage"></p>
+        </div>
+
+        <div id="manageArea" style="display:none">
+          <p>مدیریت محصولات</p>
+          <input id="productName" placeholder="نام محصول">
+          <input id="productPrice" type="number" min="0" placeholder="قیمت به تومان">
+          <input id="productCategory" placeholder="دسته‌بندی">
+          <input id="productDescription" placeholder="توضیحات">
+          <input id="productImage" type="url" placeholder="لینک عکس محصول">
+
+          <button id="saveProduct">ذخیره محصول</button>
+          <button id="cancelEdit" style="display:none">لغو ویرایش</button>
+          <button id="logoutButton">خروج مدیر</button>
+          <p id="saveMessage"></p>
+        </div>
+      </div>
+    </div>
+  `);
+
+  const box = document.getElementById("adminBox");
+
+  document.getElementById("adminOpen").onclick = () => {
+    box.style.display = "block";
+  };
+
+  document.getElementById("adminClose").onclick = () => {
+    box.style.display = "none";
+  };
+
+  document.getElementById("loginButton").onclick = loginAdmin;
+  document.getElementById("saveProduct").onclick = saveProduct;
+  document.getElementById("logoutButton").onclick = logoutAdmin;
+  document.getElementById("cancelEdit").onclick = clearForm;
+}
+
+async function checkAdmin() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  isAdmin = false;
+
+  if (user) {
+    const { data, error } = await supabaseClient
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    isAdmin = !error && !!data;
+  }
+
+  document.getElementById("loginArea").style.display =
+    isAdmin ? "none" : "block";
+
+  document.getElementById("manageArea").style.display =
+    isAdmin ? "block" : "none";
+
+  document.getElementById("adminOpen").innerText =
+    isAdmin ? "مدیریت محصولات" : "ورود مدیر";
+
+  await showProducts();
+}
+
+async function loginAdmin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  if (!email || !password) {
+    message.innerText = "ایمیل و رمز عبور را وارد کنید.";
+    return;
+  }
+
+  message.innerText = "در حال ورود...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email, password
+  });
+
+  if (error) {
+    message.innerText = "ورود ناموفق بود: " + error.message;
+    return;
+  }
+
+  await checkAdmin();
+
+  if (!isAdmin) {
+    message.innerText = "این حساب دسترسی مدیریت ندارد.";
+    await supabaseClient.auth.signOut();
+    return;
+  }
+
+  message.innerText = "با موفقیت وارد شدید.";
+}
+
+async function saveProduct() {
+  if (!isAdmin) return;
+
+  const name = document.getElementById("productName").value.trim();
+  const price = Number(document.getElementById("productPrice").value);
+  const category = document.getElementById("productCategory").value.trim();
+  const description = document.getElementById("productDescription").value.trim();
+  const image_url = document.getElementById("productImage").value.trim();
+
+  const message = document.getElementById("saveMessage");
+
+  if (!name || !Number.isSafeInteger(price) || price < 0) {
+    message.innerText = "نام و قیمت معتبر وارد کنید.";
+    return;
+  }
+
+  if (image_url && !safeImage(image_url)) {
+    message.innerText = "لینک عکس معتبر نیست.";
+    return;
+  }
+
+  const editingId = document.getElementById("saveProduct").dataset.editing;
+
+  const values = {
+    name, price, category, description,
+    image_url: image_url || null
+  };
+
+  let result;
+
+  if (editingId) {
+    result = await supabaseClient
+      .from("products")
+      .update(values)
+      .eq("id", editingId);
+  } else {
+    result = await supabaseClient
+      .from("products")
+      .insert(values);
+  }
+
+  if (result.error) {
+    message.innerText = "خطا: " + result.error.message;
+    return;
+  }
+
+  message.innerText = "محصول با موفقیت ذخیره شد.";
+  clearForm();
+  await showProducts();
+}
+
+function editProduct(id) {
+  if (!isAdmin) return;
+
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  document.getElementById("productName").value = p.name;
+  document.getElementById("productPrice").value = p.price;
+  document.getElementById("productCategory").value = p.category || "";
+  document.getElementById("productDescription").value = p.description || "";
+  document.getElementById("productImage").value = p.image_url || "";
+
+  document.getElementById("saveProduct").dataset.editing = id;
+  document.getElementById("saveProduct").innerText = "ذخیره ویرایش";
+  document.getElementById("cancelEdit").style.display = "inline-block";
+  document.getElementById("adminBox").style.display = "block";
+}
+
+async function deleteProduct(id) {
+  if (!isAdmin) return;
+  if (!confirm("این محصول حذف شود؟")) return;
+
+  const { error } = await supabaseClient
+    .from("products")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("خطا در حذف: " + error.message);
+    return;
+  }
+
+  alert("محصول حذف شد.");
+  await showProducts();
+}
+
+function clearForm() {
+  ["productName", "productPrice", "productCategory",
+   "productDescription", "productImage"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  const button = document.getElementById("saveProduct");
+  delete button.dataset.editing;
+  button.innerText = "ذخیره محصول";
+
+  document.getElementById("cancelEdit").style.display = "none";
+}
+
+async function logoutAdmin() {
+  await supabaseClient.auth.signOut();
+  isAdmin = false;
+  clearForm();
+  await checkAdmin();
+}
+
+createAdminPanel();
+checkAdmin();
+
+supabaseClient.auth.onAuthStateChange(() => {
+  setTimeout(checkAdmin, 0);
+});
+

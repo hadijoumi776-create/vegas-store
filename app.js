@@ -143,11 +143,20 @@ function renderCart() {
 
   if (!container || !totalElement) return;
 
-  if (cart.length === 0) {
-    container.innerHTML = "سبد خرید شما خالی است.";
-    totalElement.innerText = "۰ تومان";
-    return;
-  }
+  const orderForm = document.getElementById("orderForm");
+
+if (cart.length === 0) {
+  container.innerHTML = "سبد خرید شما خالی است.";
+  totalElement.innerText = "۰ تومان";
+
+  if (orderForm) orderForm.style.display = "none";
+  return;
+}
+
+if (orderForm) {
+  orderForm.style.display = "block";
+}
+  
 
   let total = 0;
 

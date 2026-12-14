@@ -145,7 +145,8 @@ function createAdminPanel() {
           <input id="productPrice" type="number" min="0" placeholder="قیمت به تومان">
           <input id="productCategory" placeholder="دسته‌بندی">
           <input id="productDescription" placeholder="توضیحات">
-          <input id="productImage" type="url" placeholder="لینک عکس محصول">
+          <label for="productImage">انتخاب عکس از گالری گوشی:</label>
+<input id="productImage" type="file" accept="image/*">
 
           <button id="saveProduct">ذخیره محصول</button>
           <button id="cancelEdit" style="display:none">لغو ویرایش</button>

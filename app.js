@@ -340,56 +340,8 @@ async function saveProduct() {
     button.disabled = false;
   }
 }
-{
- 
 
-  const name = document.getElementById("productName").value.trim();
-  const price = Number(document.getElementById("productPrice").value);
-  const category = document.getElementById("productCategory").value.trim();
-  const description = document.getElementById("productDescription").value.trim();
-  const image_url = document.getElementById("productImage").value.trim();
 
-  const message = document.getElementById("saveMessage");
-
-  if (!name || !Number.isSafeInteger(price) || price < 0) {
-    message.innerText = "نام و قیمت معتبر وارد کنید.";
-    return;
-  }
-
-  if (image_url && !safeImage(image_url)) {
-    message.innerText = "لینک عکس معتبر نیست.";
-    return;
-  }
-
-  const editingId = document.getElementById("saveProduct").dataset.editing;
-
-  const values = {
-    name, price, category, description,
-    image_url: image_url || null
-  };
-
-  let result;
-
-  if (editingId) {
-    result = await supabaseClient
-      .from("products")
-      .update(values)
-      .eq("id", editingId);
-  } else {
-    result = await supabaseClient
-      .from("products")
-      .insert(values);
-  }
-
-  if (result.error) {
-    message.innerText = "خطا: " + result.error.message;
-    return;
-  }
-
-  message.innerText = "محصول با موفقیت ذخیره شد.";
-  clearForm();
-  await showProducts();
-}
 
 function editProduct(id) {
   if (!isAdmin) return;
@@ -453,3 +405,4 @@ supabaseClient.auth.onAuthStateChange(() => {
   setTimeout(checkAdmin, 0);
 });
 
+ 

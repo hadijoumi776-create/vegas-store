@@ -140,7 +140,7 @@ function removeCart(id) {
 function renderCart() {
   const container = document.getElementById("cartItems");
   const totalElement = document.getElementById("cartTotal");
-
+  const orderForm = document.getElementById("orderForm");
   if (!container || !totalElement) return;
 
   const orderForm = document.getElementById("orderForm");

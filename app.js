@@ -143,8 +143,6 @@ function renderCart() {
   const orderForm = document.getElementById("orderForm");
   if (!container || !totalElement) return;
 
-  const orderForm = document.getElementById("orderForm");
-
 if (cart.length === 0) {
   container.innerHTML = "سبد خرید شما خالی است.";
   totalElement.innerText = "۰ تومان";

@@ -154,7 +154,7 @@ if (cart.length === 0) {
 }
 
 if (orderForm) {
-  orderForm.style.display = "block";
+  orderForm.style.setProperty("display", "block", "important");
 }
   
 

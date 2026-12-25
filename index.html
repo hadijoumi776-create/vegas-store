@@ -36,22 +36,29 @@
     <h2>سبد خرید من</h2>
 
     <div id="cartItems"></div>
+
+
 <div id="orderForm" style="display:none;">
   <h3>اطلاعات ثبت سفارش</h3>
 
   <input id="customerName" type="text" placeholder="نام و نام خانوادگی">
+
   <input id="customerPhone" type="tel" placeholder="شماره موبایل">
+
   <textarea id="customerAddress" placeholder="آدرس کامل"></textarea>
-  <textarea id="orderDescription" 
- <input
-  id="customerPostalCode"
-  type="text"
-  inputmode="numeric"
-  maxlength="10"
-  placeholder="کد پستی ۱۰ رقمی"
->   placeholder="توضیحات سفارش (اختیاری)"></textarea>
+
+  <input
+    id="customerPostalCode"
+    type="text"
+    inputmode="numeric"
+    maxlength="10"
+    placeholder="کد پستی ۱۰ رقمی"
+  >
+
+  <textarea id="orderDescription" placeholder="توضیحات سفارش (اختیاری)"></textarea>
 
   <button onclick="submitOrder()">ثبت سفارش</button>
+
   <p id="orderMessage"></p>
 </div>
     <div class="cart-total">

@@ -153,8 +153,7 @@ if (cart.length === 0) {
 
 if (orderForm) {
   orderForm.style.setProperty("display", "block", "important");
-}
-orderForm.innerHTML = "<h3>آزمایش نمایش فرم</h3>";  
+}  
 
   let total = 0;
 

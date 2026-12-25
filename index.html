@@ -42,7 +42,14 @@
   <input id="customerName" type="text" placeholder="نام و نام خانوادگی">
   <input id="customerPhone" type="tel" placeholder="شماره موبایل">
   <textarea id="customerAddress" placeholder="آدرس کامل"></textarea>
-  <textarea id="orderDescription" placeholder="توضیحات سفارش (اختیاری)"></textarea>
+  <textarea id="orderDescription" 
+ <input
+  id="customerPostalCode"
+  type="text"
+  inputmode="numeric"
+  maxlength="10"
+  placeholder="کد پستی ۱۰ رقمی"
+>   placeholder="توضیحات سفارش (اختیاری)"></textarea>
 
   <button onclick="submitOrder()">ثبت سفارش</button>
   <p id="orderMessage"></p>

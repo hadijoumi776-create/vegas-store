@@ -513,6 +513,7 @@ checkAdmin();
 supabaseClient.auth.onAuthStateChange(() => {
   setTimeout(checkAdmin, 0);
 });
+
 async function submitOrder() {
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
@@ -546,7 +547,7 @@ async function submitOrder() {
 
   message.innerText = "در حال ثبت سفارش...";
 
-  const { data, error } = await supabaseClient
+  const { error } = await supabaseClient
     .from("orders")
     .insert([{
       customer_name: name,
@@ -556,8 +557,7 @@ async function submitOrder() {
       items: items,
       total: total,
       status: "pending"
-    }])
-    .select();
+    }]);
 
   if (error) {
     console.error(error);
@@ -568,7 +568,6 @@ async function submitOrder() {
   cart = [];
   saveCart();
   updateCartCount();
-  renderCart();
 
   document.getElementById("customerName").value = "";
   document.getElementById("customerPhone").value = "";
@@ -576,5 +575,16 @@ async function submitOrder() {
   document.getElementById("orderDescription").value = "";
 
   message.innerText = "سفارش شما با موفقیت ثبت شد.";
+  message.style.color = "green";
+
+  const container = document.getElementById("cartItems");
+  const totalElement = document.getElementById("cartTotal");
+
+  if (container) container.innerHTML = "سفارش شما ثبت شد.";
+  if (totalElement) totalElement.innerText = "۰ تومان";
+
+  const orderForm = document.getElementById("orderForm");
+  if (orderForm) orderForm.style.display = "block";
 }
+
  

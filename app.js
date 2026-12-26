@@ -554,6 +554,7 @@ const postalCode = document.getElementById("customerPostalCode").value.trim();
       customer_name: name,
       phone: phone,
       address: address,
+postal_code: postalCode,
       description: description,
       items: items,
       total: total,

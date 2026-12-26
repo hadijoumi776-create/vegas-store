@@ -518,6 +518,7 @@ async function submitOrder() {
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
+const postalCode = document.getElementById("customerPostalCode").value.trim();
   const description = document.getElementById("orderDescription").value.trim();
   const message = document.getElementById("orderMessage");
 

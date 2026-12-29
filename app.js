@@ -761,3 +761,37 @@ async function trackOrder() {
     "\nتاریخ ثبت: " +
     new Date(order.created_at).toLocaleDateString("fa-IR");
 }
+async function updateOrderStatus(orderId, newStatus) {
+  if (!isAdmin) {
+    alert("فقط مدیر می‌تواند وضعیت سفارش را تغییر دهد.");
+    return;
+  }
+
+  const allowedStatuses = [
+    "pending",
+    "confirmed",
+    "preparing",
+    "shipped",
+    "delivered",
+    "cancelled"
+  ];
+
+  if (!allowedStatuses.includes(newStatus)) {
+    alert("وضعیت انتخاب‌شده معتبر نیست.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({ status: newStatus })
+    .eq("id", orderId);
+
+  if (error) {
+    console.error(error);
+    alert("خطا در تغییر وضعیت: " + error.message);
+    return;
+  }
+
+  alert("وضعیت سفارش با موفقیت تغییر کرد.");
+  await showOrders();
+}

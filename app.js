@@ -697,3 +697,49 @@ async function submitOrder() {
   const orderForm = document.getElementById("orderForm");
   if (orderForm) orderForm.style.display = "block";
 }
+async function trackOrder() {
+  const input = document.getElementById("trackingCodeInput");
+  const result = document.getElementById("trackingResult");
+
+  const code = input.value.trim().toUpperCase();
+
+  if (!code) {
+    result.innerText = "لطفاً کد پیگیری را وارد کنید.";
+    return;
+  }
+
+  result.innerText = "در حال بررسی سفارش...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "track_order",
+    { p_tracking_code: code }
+  );
+
+  if (error) {
+    console.error(error);
+    result.innerText = "خطا در بررسی سفارش. دوباره تلاش کنید.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    result.innerText = "سفارشی با این کد پیگیری پیدا نشد.";
+    return;
+  }
+
+  const order = data[0];
+
+  const statuses = {
+    pending: "در انتظار تأیید",
+    confirmed: "تأیید شده",
+    preparing: "در حال آماده‌سازی",
+    shipped: "ارسال شده",
+    delivered: "تحویل داده شده",
+    cancelled: "لغو شده"
+  };
+
+  result.innerText =
+    "وضعیت سفارش: " +
+    (statuses[order.status] || order.status) +
+    "\nتاریخ ثبت: " +
+    new Date(order.created_at).toLocaleDateString("fa-IR");
+}

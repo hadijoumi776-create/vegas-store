@@ -335,6 +335,7 @@ function createAdminPanel() {
 
   document.getElementById("refreshOrders").onclick = showOrders;
 }
+document.getElementById("orderStatusFilter").onchange = showOrders;
 
 async function showOrders() {
   const list = document.getElementById("ordersList");

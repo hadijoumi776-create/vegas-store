@@ -667,7 +667,7 @@ async function submitOrder() {
 
   if (error) {
     console.error(error);
-    message.innerText = "ثبت سفارش انجام نشد. دوباره تلاش کنید.";
+    message.message.innerText = "خطا: " + error.message;
     return;
   }
 

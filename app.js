@@ -335,6 +335,7 @@ function createAdminPanel() {
 
   document.getElementById("refreshOrders").onclick = showOrders;
 }
+
 async function showOrders() {
   const list = document.getElementById("ordersList");
   if (!list) return;
@@ -354,6 +355,18 @@ async function showOrders() {
 
   if (!data || data.length === 0) {
     list.innerHTML = "هنوز سفارشی ثبت نشده است.";
+    return;
+  }
+
+  const filter = document.getElementById("orderStatusFilter");
+  const selectedStatus = filter ? filter.value : "all";
+
+  const filteredData = selectedStatus === "all"
+    ? data
+    : data.filter(order => order.status === selectedStatus);
+
+  if (filteredData.length === 0) {
+    list.innerHTML = "سفارشی با این وضعیت پیدا نشد.";
     return;
   }
 
@@ -377,7 +390,7 @@ async function showOrders() {
     cancelled: "لغو شده"
   };
 
-  list.innerHTML = data.map(order => {
+  list.innerHTML = filteredData.map(order => {
     const items = Array.isArray(order.items)
       ? order.items.map(item =>
           `<p>${safe(item.name)} - تعداد: ${safe(item.quantity)} - قیمت: ${Number(item.price || 0).toLocaleString("fa-IR")} تومان</p>`
@@ -412,6 +425,7 @@ async function showOrders() {
     `;
   }).join("");
 }
+
 async function checkAdmin() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 

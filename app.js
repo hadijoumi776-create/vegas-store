@@ -27,6 +27,7 @@ function safeImage(url) {
   }
 }
 
+
 async function showProducts() {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
@@ -58,19 +59,30 @@ async function showProducts() {
       <div class="product">
         <div class="product-img">
           ${img
-            ? `<img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}" style="width:100%;height:180px;object-fit:cover;">`
+            ? `<img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}">`
             : "👜"}
         </div>
+
         <h3>${escapeHTML(p.name)}</h3>
-        <p>${escapeHTML(p.category || "")}</p>
-        <strong>${money(p.price)} تومان</strong>
-        <button onclick="addCart('${p.id}')">
-          افزودن به سبد
-        </button>
+
+        <p class="product-category">
+          ${escapeHTML(p.category || "")}
+        </p>
+
+        <strong class="product-price">
+          ${money(p.price)} تومان
+        </strong>
+
+        <div class="product-actions">
+          <button class="add-cart-btn" onclick="addCart('${escapeHTML(p.id)}')">
+            افزودن به سبد خرید
+          </button>
+        </div>
+
         ${isAdmin ? `
-          <div style="margin-top:10px">
-            <button onclick="editProduct('${p.id}')">ویرایش</button>
-            <button onclick="deleteProduct('${p.id}')">حذف</button>
+          <div class="product-admin-actions">
+            <button onclick="editProduct('${escapeHTML(p.id)}')">ویرایش</button>
+            <button onclick="deleteProduct('${escapeHTML(p.id)}')">حذف</button>
           </div>
         ` : ""}
       </div>

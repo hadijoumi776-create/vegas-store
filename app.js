@@ -199,6 +199,8 @@ try {
 
 updateCartCount();
 
+
+
 function createAdminPanel() {
   if (document.getElementById("vegasAdmin")) return;
 
@@ -210,8 +212,7 @@ function createAdminPanel() {
       }
       #vegasAdmin button {
         cursor:pointer;padding:10px 15px;margin:4px;
-        border:0;border-radius:8px;background:#222;
-        color:white;
+        border:0;border-radius:8px;background:#222;color:white;
       }
       #vegasAdmin .admin-box {
         display:none;position:fixed;inset:5%;
@@ -225,11 +226,16 @@ function createAdminPanel() {
         padding:12px;margin:9px 0;border:1px solid #ccc;
         border-radius:7px;
       }
-      #vegasAdmin .admin-box button {
-        background:#222;color:white;
+      #vegasAdmin .admin-box button { background:#222;color:white; }
+      #vegasAdmin .admin-box .close { background:#777; }
+      #vegasAdmin .admin-tab { background:#777 !important; }
+      #vegasAdmin .admin-tab.active { background:#b18b48 !important; }
+      #vegasAdmin .order-card {
+        border:1px solid #ddd;border-radius:10px;
+        padding:12px;margin:12px 0;overflow-wrap:anywhere;
       }
-      #vegasAdmin .admin-box .close {
-        background:#777;
+      #vegasAdmin .order-card select {
+        width:100%;padding:10px;margin-top:8px;
       }
     </style>
 
@@ -249,18 +255,37 @@ function createAdminPanel() {
         </div>
 
         <div id="manageArea" style="display:none">
-          <p>مدیریت محصولات</p>
-          <input id="productName" placeholder="نام محصول">
-          <input id="productPrice" type="number" min="0" placeholder="قیمت به تومان">
-          <input id="productCategory" placeholder="دسته‌بندی">
-          <input id="productDescription" placeholder="توضیحات">
-          <label for="productImage">انتخاب عکس از گالری گوشی:</label>
-<input id="productImage" type="file" accept="image/*">
 
-          <button id="saveProduct">ذخیره محصول</button>
-          <button id="cancelEdit" style="display:none">لغو ویرایش</button>
+          <button class="admin-tab active" id="productsTab">
+            مدیریت محصولات
+          </button>
+
+          <button class="admin-tab" id="ordersTab">
+            مدیریت سفارش‌ها
+          </button>
+
+          <div id="productsArea">
+            <h3>مدیریت محصولات</h3>
+            <input id="productName" placeholder="نام محصول">
+            <input id="productPrice" type="number" min="0" placeholder="قیمت به تومان">
+            <input id="productCategory" placeholder="دسته‌بندی">
+            <input id="productDescription" placeholder="توضیحات">
+
+            <label for="productImage">انتخاب عکس از گالری گوشی:</label>
+            <input id="productImage" type="file" accept="image/*">
+
+            <button id="saveProduct">ذخیره محصول</button>
+            <button id="cancelEdit" style="display:none">لغو ویرایش</button>
+            <p id="saveMessage"></p>
+          </div>
+
+          <div id="ordersArea" style="display:none">
+            <h3>مدیریت سفارش‌ها</h3>
+            <button id="refreshOrders">به‌روزرسانی سفارش‌ها</button>
+            <div id="ordersList">برای مشاهده سفارش‌ها وارد این بخش شوید.</div>
+          </div>
+
           <button id="logoutButton">خروج مدیر</button>
-          <p id="saveMessage"></p>
         </div>
       </div>
     </div>
@@ -280,6 +305,23 @@ function createAdminPanel() {
   document.getElementById("saveProduct").onclick = saveProduct;
   document.getElementById("logoutButton").onclick = logoutAdmin;
   document.getElementById("cancelEdit").onclick = clearForm;
+
+  document.getElementById("productsTab").onclick = () => {
+    document.getElementById("productsArea").style.display = "block";
+    document.getElementById("ordersArea").style.display = "none";
+    document.getElementById("productsTab").classList.add("active");
+    document.getElementById("ordersTab").classList.remove("active");
+  };
+
+  document.getElementById("ordersTab").onclick = () => {
+    document.getElementById("productsArea").style.display = "none";
+    document.getElementById("ordersArea").style.display = "block";
+    document.getElementById("ordersTab").classList.add("active");
+    document.getElementById("productsTab").classList.remove("active");
+    showOrders();
+  };
+
+  document.getElementById("refreshOrders").onclick = showOrders;
 }
 
 async function checkAdmin() {

@@ -618,7 +618,7 @@ async function submitOrder() {
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
-const postalCode = document.getElementById("customerPostalCode").value.trim();
+  const postalCode = document.getElementById("customerPostalCode").value.trim();
   const description = document.getElementById("orderDescription").value.trim();
   const message = document.getElementById("orderMessage");
 
@@ -646,6 +646,9 @@ const postalCode = document.getElementById("customerPostalCode").value.trim();
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
+  const trackingCode = "VG-" +
+    crypto.randomUUID().replace(/-/g, "").substring(0, 10).toUpperCase();
+
   message.innerText = "در حال ثبت سفارش...";
 
   const { error } = await supabaseClient
@@ -654,11 +657,12 @@ const postalCode = document.getElementById("customerPostalCode").value.trim();
       customer_name: name,
       phone: phone,
       address: address,
-postal_code: postalCode,
+      postal_code: postalCode,
       description: description,
       items: items,
       total: total,
-      status: "pending"
+      status: "pending",
+      tracking_code: trackingCode
     }]);
 
   if (error) {
@@ -674,9 +678,14 @@ postal_code: postalCode,
   document.getElementById("customerName").value = "";
   document.getElementById("customerPhone").value = "";
   document.getElementById("customerAddress").value = "";
+  document.getElementById("customerPostalCode").value = "";
   document.getElementById("orderDescription").value = "";
 
-  message.innerText = "سفارش شما با موفقیت ثبت شد.";
+  message.innerHTML =
+    "سفارش شما با موفقیت ثبت شد.<br>" +
+    "کد پیگیری شما: <strong>" + trackingCode + "</strong><br>" +
+    "این کد را برای پیگیری سفارش نگه دارید.";
+
   message.style.color = "green";
 
   const container = document.getElementById("cartItems");
@@ -688,5 +697,3 @@ postal_code: postalCode,
   const orderForm = document.getElementById("orderForm");
   if (orderForm) orderForm.style.display = "block";
 }
-
- 

@@ -667,7 +667,7 @@ async function submitOrder() {
 
   if (error) {
     console.error(error);
-    message.message.innerText = "خطا: " + error.message;
+    .message.innerText = "خطا: " + error.message;
     return;
   }
 

@@ -325,7 +325,6 @@ function createAdminPanel() {
 }
 async function showOrders() {
   const list = document.getElementById("ordersList");
-
   if (!list) return;
 
   list.innerHTML = "در حال دریافت سفارش‌ها...";
@@ -357,12 +356,25 @@ async function showOrders() {
     })[char]
   );
 
+  const statuses = {
+    pending: "در انتظار تأیید",
+    confirmed: "تأیید شده",
+    preparing: "در حال آماده‌سازی",
+    shipped: "ارسال شده",
+    delivered: "تحویل داده شده",
+    cancelled: "لغو شده"
+  };
+
   list.innerHTML = data.map(order => {
     const items = Array.isArray(order.items)
       ? order.items.map(item =>
           `<p>${safe(item.name)} - تعداد: ${safe(item.quantity)} - قیمت: ${Number(item.price || 0).toLocaleString("fa-IR")} تومان</p>`
         ).join("")
       : "اطلاعات محصولات موجود نیست.";
+
+    const options = Object.entries(statuses).map(([value, label]) =>
+      `<option value="${value}" ${order.status === value ? "selected" : ""}>${label}</option>`
+    ).join("");
 
     return `
       <div class="order-card">
@@ -376,7 +388,13 @@ async function showOrders() {
         <strong>محصولات سفارش:</strong>
         ${items}
         <h3>مبلغ کل: ${Number(order.total || 0).toLocaleString("fa-IR")} تومان</h3>
-        <p>وضعیت: ${safe(order.status)}</p>
+
+        <p>وضعیت سفارش: ${safe(statuses[order.status] || order.status)}</p>
+
+        <select onchange="updateOrderStatus('${safe(order.id)}', this.value)">
+          ${options}
+        </select>
+
         <p>تاریخ: ${safe(order.created_at)}</p>
       </div>
     `;

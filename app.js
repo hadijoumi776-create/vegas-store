@@ -323,7 +323,65 @@ function createAdminPanel() {
 
   document.getElementById("refreshOrders").onclick = showOrders;
 }
+async function showOrders() {
+  const list = document.getElementById("ordersList");
 
+  if (!list) return;
+
+  list.innerHTML = "در حال دریافت سفارش‌ها...";
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    list.innerHTML = "خطا در دریافت سفارش‌ها: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "هنوز سفارشی ثبت نشده است.";
+    return;
+  }
+
+  const safe = value => String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+
+  list.innerHTML = data.map(order => {
+    const items = Array.isArray(order.items)
+      ? order.items.map(item =>
+          `<p>${safe(item.name)} - تعداد: ${safe(item.quantity)} - قیمت: ${Number(item.price || 0).toLocaleString("fa-IR")} تومان</p>`
+        ).join("")
+      : "اطلاعات محصولات موجود نیست.";
+
+    return `
+      <div class="order-card">
+        <h3>سفارش شماره: ${safe(order.id)}</h3>
+        <p>نام مشتری: ${safe(order.customer_name)}</p>
+        <p>موبایل: ${safe(order.phone)}</p>
+        <p>آدرس: ${safe(order.address)}</p>
+        <p>کد پستی: ${safe(order.postal_code)}</p>
+        <p>توضیحات: ${safe(order.description)}</p>
+        <hr>
+        <strong>محصولات سفارش:</strong>
+        ${items}
+        <h3>مبلغ کل: ${Number(order.total || 0).toLocaleString("fa-IR")} تومان</h3>
+        <p>وضعیت: ${safe(order.status)}</p>
+        <p>تاریخ: ${safe(order.created_at)}</p>
+      </div>
+    `;
+  }).join("");
+}
 async function checkAdmin() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 

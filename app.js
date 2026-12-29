@@ -279,11 +279,23 @@ function createAdminPanel() {
             <p id="saveMessage"></p>
           </div>
 
-          <div id="ordersArea" style="display:none">
-            <h3>مدیریت سفارش‌ها</h3>
-            <button id="refreshOrders">به‌روزرسانی سفارش‌ها</button>
-            <div id="ordersList">برای مشاهده سفارش‌ها وارد این بخش شوید.</div>
-          </div>
+<div id="ordersArea" style="display:none">
+  <h3>مدیریت سفارش‌ها</h3>
+
+  <button id="refreshOrders">به‌روزرسانی سفارش‌ها</button>
+
+  <select id="orderStatusFilter">
+    <option value="all">همه سفارش‌ها</option>
+    <option value="pending">در انتظار تأیید</option>
+    <option value="confirmed">تأیید شده</option>
+    <option value="preparing">در حال آماده‌سازی</option>
+    <option value="shipped">ارسال شده</option>
+    <option value="delivered">تحویل داده شده</option>
+    <option value="cancelled">لغو شده</option>
+  </select>
+
+  <div id="ordersList">برای مشاهده سفارش‌ها وارد این بخش شوید.</div>
+</div>
 
           <button id="logoutButton">خروج مدیر</button>
         </div>

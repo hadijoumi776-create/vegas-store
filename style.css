@@ -686,3 +686,21 @@ footer p {
     font-size: 90px;
   }
 }
+/* VEGAS HERO IMAGE */
+.hero-image {
+  width: 100%;
+  max-width: 370px;
+  height: 320px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,.4));
+  border-radius: 12px;
+}
+
+@media (max-width: 650px) {
+  .hero-image {
+    max-width: 270px;
+    height: 250px;
+  }
+}

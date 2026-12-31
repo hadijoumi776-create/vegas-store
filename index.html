@@ -17,80 +17,36 @@
   </button>
 </header>
 
+
 <section class="hero">
-  <h1>استایل تو، <em>امضای توست.</em></h1>
-  <p>انتخابی خاص از کیف‌های شیک و زیبا</p>
-  <a class="gold" href="#products">مشاهده محصولات</a>
-</section>
+  <div class="hero-content">
+    <span class="hero-label">VEGAS COLLECTION</span>
 
-<section class="section-head" id="products">
-  <h2>محصولات منتخب VEGAS</h2>
-</section>
+    <h1>
+      استایل تو،
+      <em>امضای توست.</em>
+    </h1>
 
-<section id="productGrid" class="product-grid"></section>
+    <p>
+      زیبایی، کیفیت و ظرافت در انتخابی خاص از کیف‌های شیک و زیبا
+    </p>
 
-<!-- پنجره سبد خرید -->
-<div id="cartModal" style="display:none;">
-  <div class="cart-content">
-    <button onclick="closeCart()">بستن ×</button>
-    <h2>سبد خرید من</h2>
+    <a class="gold hero-btn" href="#products">
+      مشاهده محصولات
+      <span>←</span>
+    </a>
 
-    <div id="cartItems"></div>
-
-
-<div id="orderForm" style="display:none;">
-  <h3>اطلاعات ثبت سفارش</h3>
-
-  <input id="customerName" type="text" placeholder="نام و نام خانوادگی">
-
-  <input id="customerPhone" type="tel" placeholder="شماره موبایل">
-
-  <textarea id="customerAddress" placeholder="آدرس کامل"></textarea>
-
-  <input
-    id="customerPostalCode"
-    type="text"
-    inputmode="numeric"
-    maxlength="10"
-    placeholder="کد پستی ۱۰ رقمی"
-  >
-
-  <textarea id="orderDescription" placeholder="توضیحات سفارش (اختیاری)"></textarea>
-
-  <button onclick="submitOrder()">ثبت سفارش</button>
-
-  <p id="orderMessage"></p>
-</div>
-    <div class="cart-total">
-      مبلغ کل:
-      <strong id="cartTotal">۰ تومان</strong>
+    <div class="hero-note">
+      <span>✦</span>
+      انتخابی خاص برای سلیقه‌های خاص
     </div>
   </div>
-</div>
-<section class="about" id="trackOrder">
-  <h2>پیگیری سفارش</h2>
-  <p>کد پیگیری سفارش خود را وارد کنید.</p>
 
-  <input
-    type="text"
-    id="trackingCodeInput"
-    placeholder="مثلاً VG-XXXXXXXXXX"
-  >
-
-  <button onclick="trackOrder()">پیگیری سفارش</button>
-
-  <p id="trackingResult"></p>
+  <div class="hero-visual">
+    <div class="hero-visual-frame">
+      <span class="hero-visual-brand">VEGAS</span>
+      <span class="hero-bag">👜</span>
+      <span class="hero-visual-caption">ELEGANCE IN EVERY DETAIL</span>
+    </div>
+  </div>
 </section>
-<section class="about">
-  <h2>درباره VEGAS</h2>
-  <p>زیبایی در جزئیات است.</p>
-</section>
-
-<footer>© VEGAS فروشگاه آنلاین کیف</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
-
-</body>
-</html>

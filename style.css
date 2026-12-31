@@ -704,3 +704,33 @@ footer p {
     height: 250px;
   }
 }
+/* VEGAS FULL WIDTH HERO BANNER */
+.hero-banner {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #171614;
+  overflow: hidden;
+}
+
+.hero-banner a {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 650px) {
+  .hero-banner img {
+    max-height: none;
+    object-fit: contain;
+  }
+}

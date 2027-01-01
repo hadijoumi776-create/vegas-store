@@ -1018,3 +1018,93 @@ footer p {
     font-size: 12px;
   }
 }
+/* VEGAS PREMIUM CART & ORDER */
+
+#cartModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0,0,0,.75);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.cart-content {
+  width: 100%;
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #c8a76a;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.3);
+}
+
+.cart-content h2,
+.cart-content h3 {
+  color: #171614;
+  font-weight: 900;
+}
+
+.cart-content input,
+.cart-content textarea {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 13px;
+  border: 1px solid #ded6c8;
+  border-radius: 9px;
+  background: #faf9f6;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.cart-content input:focus,
+.cart-content textarea:focus {
+  outline: none;
+  border-color: #c8a76a;
+  box-shadow: 0 0 0 3px rgba(200,167,106,.12);
+}
+
+.cart-content button {
+  cursor: pointer;
+  border-radius: 9px;
+  font-family: inherit;
+}
+
+.cart-total {
+  margin-top: 20px;
+  padding: 15px;
+  background: #171614;
+  color: #d8b978;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.cart-total strong {
+  color: #fff;
+}
+
+#orderForm > button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: #171614;
+  color: #d8b978;
+  border: 1px solid #c8a76a;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+#orderForm > button:hover {
+  background: #c8a76a;
+  color: #171614;
+}
+
+@media(max-width: 600px) {
+  .cart-content {
+    padding: 18px;
+    margin: 15px auto;
+  }
+}

@@ -1160,3 +1160,66 @@ footer p {
     gap: 12px;
   }
 }
+/* VEGAS PREMIUM FOOTER */
+
+.vegas-footer {
+  background: #171614;
+  color: #eee;
+  padding: 45px 6% 20px;
+  border-top: 2px solid #c8a76a;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  text-align: right;
+}
+
+.footer-brand h2 {
+  color: #d8b978;
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.footer-brand h2 span {
+  color: #fff;
+}
+
+.vegas-footer h3 {
+  color: #d8b978;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.vegas-footer p,
+.vegas-footer a {
+  color: #ccc;
+  font-size: 13px;
+  line-height: 2.2;
+  text-decoration: none;
+}
+
+.vegas-footer a {
+  display: block;
+}
+
+.vegas-footer a:hover {
+  color: #d8b978;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid #51452f;
+  padding-top: 18px;
+  margin-top: 15px;
+  text-align: center;
+  color: #b9a77f;
+  font-size: 12px;
+}
+
+@media(max-width: 650px) {
+  .vegas-footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 20px;
+  }
+}

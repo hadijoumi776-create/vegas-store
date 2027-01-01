@@ -835,3 +835,34 @@ footer p {
     font-size: 13px;
   }
 }
+/* VEGAS LUXURY CATEGORY FILTER */
+
+#productCategoryFilter {
+  display: block;
+  width: 90%;
+  max-width: 350px;
+  margin: 25px auto;
+  padding: 14px 18px;
+  background: #171614;
+  color: #d8b978;
+  border: 1px solid #c8a76a;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  transition: .3s ease;
+}
+
+#productCategoryFilter:hover,
+#productCategoryFilter:focus {
+  border-color: #e8ce91;
+  box-shadow: 0 5px 18px rgba(200,167,106,.2);
+}
+
+#productCategoryFilter option {
+  background: #171614;
+  color: #d8b978;
+  padding: 10px;
+}

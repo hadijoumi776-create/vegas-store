@@ -734,3 +734,104 @@ footer p {
     object-fit: contain;
   }
 }
+
+/* VEGAS LUXURY PRODUCT CARDS */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 20px 5%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e8dfd0;
+  border-radius: 16px;
+  padding: 12px;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.10);
+  border-color: #c8a76a;
+}
+
+.product-img {
+  width: 100%;
+  height: 210px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f3efe7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 14px 0 5px;
+}
+
+.product-category {
+  color: #898174;
+  font-size: 12px;
+}
+
+.product-price {
+  color: #a47d3e;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 8px 0 12px;
+}
+
+.product-actions {
+  margin-top: auto;
+}
+
+.product .add-cart-btn {
+  width: 100%;
+  background: #171614;
+  color: #d8b978;
+  border: 1px solid #c8a76a;
+  border-radius: 9px;
+  padding: 12px 5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.product .add-cart-btn:hover {
+  background: #c8a76a;
+  color: #171614;
+}
+
+@media(max-width: 380px) {
+  .product-grid {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .product-img {
+    height: 155px;
+  }
+
+  .product h3 {
+    font-size: 13px;
+  }
+
+  .product-price {
+    font-size: 13px;
+  }
+}

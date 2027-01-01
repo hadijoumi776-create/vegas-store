@@ -7,7 +7,7 @@ const supabaseClient = window.supabase.createClient(
 let products = [];
 let cart = [];
 let isAdmin = false;
-
+let selectedProductCategory = "all";
 const money = n => Number(n).toLocaleString("fa-IR");
 
 function escapeHTML(value) {

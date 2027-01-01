@@ -1108,3 +1108,55 @@ footer p {
     margin: 15px auto;
   }
 }
+/* VEGAS CUSTOMER BENEFITS */
+
+.vegas-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 45px 5%;
+  max-width: 1200px;
+  margin: 20px auto;
+}
+
+.benefit-item {
+  text-align: center;
+  padding: 25px 15px;
+  background: #171614;
+  border: 1px solid #c8a76a;
+  border-radius: 16px;
+  color: #fff;
+  transition: .3s ease;
+}
+
+.benefit-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,.12);
+}
+
+.benefit-item span {
+  display: block;
+  color: #d8b978;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.benefit-item h3 {
+  color: #d8b978;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.benefit-item p {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+@media(max-width: 650px) {
+  .vegas-benefits {
+    grid-template-columns: 1fr;
+    padding: 25px 5%;
+    gap: 12px;
+  }
+}

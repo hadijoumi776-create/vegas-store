@@ -47,49 +47,95 @@ async function showProducts() {
 
   products = data || [];
 
-  if (!products.length) {
-    grid.innerHTML = "هنوز محصولی برای نمایش وجود ندارد.";
-    return;
+  let filter = document.getElementById("productCategoryFilter");
+
+  if (!filter) {
+    filter = document.createElement("select");
+    filter.id = "productCategoryFilter";
+    filter.style.cssText =
+      "display:block;width:90%;max-width:350px;margin:20px auto;padding:12px;border:1px solid #c8a76a;border-radius:10px;background:#fff;font-size:15px;";
+
+    grid.parentNode.insertBefore(filter, grid);
+
+    filter.addEventListener("change", () => {
+      selectedProductCategory = filter.value;
+      renderProducts();
+    });
   }
 
-  grid.innerHTML = products.map(p => {
-    const img = safeImage(p.image_url);
+  const categories = [
+    ...new Set(
+      products
+        .map(p => String(p.category || "").trim())
+        .filter(Boolean)
+    )
+  ].sort();
 
-    return `
-      <div class="product">
-        <div class="product-img">
-          ${img
-            ? `<img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}">`
-            : "👜"}
-        </div>
+  filter.innerHTML =
+    '<option value="all">همه محصولات</option>' +
+    categories.map(category =>
+      `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+    ).join("");
 
-        <h3>${escapeHTML(p.name)}</h3>
+  if (!categories.includes(selectedProductCategory)) {
+    selectedProductCategory = "all";
+  }
 
-        <p class="product-category">
-          ${escapeHTML(p.category || "")}
-        </p>
+  filter.value = selectedProductCategory;
 
-        <strong class="product-price">
-          ${money(p.price)} تومان
-        </strong>
+  function renderProducts() {
+    const visibleProducts =
+      selectedProductCategory === "all"
+        ? products
+        : products.filter(
+            p => String(p.category || "").trim() === selectedProductCategory
+          );
 
-        <div class="product-actions">
-          <button class="add-cart-btn" onclick="addCart('${escapeHTML(p.id)}')">
-            افزودن به سبد خرید
-          </button>
-        </div>
+    if (!visibleProducts.length) {
+      grid.innerHTML = "محصولی در این دسته‌بندی وجود ندارد.";
+      return;
+    }
 
-        ${isAdmin ? `
-          <div class="product-admin-actions">
-            <button onclick="editProduct('${escapeHTML(p.id)}')">ویرایش</button>
-            <button onclick="deleteProduct('${escapeHTML(p.id)}')">حذف</button>
+    grid.innerHTML = visibleProducts.map(p => {
+      const img = safeImage(p.image_url);
+
+      return `
+        <div class="product">
+          <div class="product-img">
+            ${img
+              ? `<img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}">`
+              : "👜"}
           </div>
-        ` : ""}
-      </div>
-    `;
-  }).join("");
-}
 
+          <h3>${escapeHTML(p.name)}</h3>
+
+          <p class="product-category">
+            ${escapeHTML(p.category || "")}
+          </p>
+
+          <strong class="product-price">
+            ${money(p.price)} تومان
+          </strong>
+
+          <div class="product-actions">
+            <button class="add-cart-btn" onclick="addCart('${escapeHTML(p.id)}')">
+              افزودن به سبد خرید
+            </button>
+          </div>
+
+          ${isAdmin ? `
+            <div class="product-admin-actions">
+              <button onclick="editProduct('${escapeHTML(p.id)}')">ویرایش</button>
+              <button onclick="deleteProduct('${escapeHTML(p.id)}')">حذف</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+  }
+
+  renderProducts();
+}
 function saveCart() {
   localStorage.setItem("vegasCart", JSON.stringify(cart));
   updateCartCount();

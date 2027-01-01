@@ -1,27 +1,87 @@
 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VEGAS | فروشگاه کیف</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VEGAS | فروشگاه کیف</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="topbar">
-  <a class="brand" href="#">VEGAS<span>.</span></a>
-  <nav><a href="#products">محصولات</a></nav>
-  <button onclick="openCart()">
-    سبد خرید <b id="cartCount">0</b>
-  </button>
-</header>
+  <header class="topbar">
+    <a class="brand" href="#">VEGAS<span>.</span></a>
+    <nav>
+      <a href="#products">محصولات</a>
+    </nav>
+    <button onclick="openCart()">
+      سبد خرید <b id="cartCount">0</b>
+    </button>
+  </header>
 
-<section class="hero-banner">
-  <a href="#products" aria-label="مشاهده محصولات VEGAS">
+  <section class="hero-banner">
     <img
       src="a_high_end_luxury_fashion_advertisement_hero_ban.png"
       alt="کالکشن لوکس کیف‌های VEGAS"
     >
-  </a>
-</section>
+    <a class="gold hero-btn" href="#products">
+      مشاهده محصولات
+    </a>
+  </section>
+
+  <section class="section-head" id="products">
+    <h2>محصولات منتخب VEGAS</h2>
+  </section>
+
+  <section id="productGrid" class="product-grid"></section>
+
+  <!-- پنجره سبد خرید -->
+  <div id="cartModal" style="display:none;">
+    <div class="cart-content">
+      <button onclick="closeCart()">بستن ×</button>
+      <h2>سبد خرید من</h2>
+
+      <div id="cartItems"></div>
+
+      <div id="orderForm" style="display:none;">
+        <h3>اطلاعات ثبت سفارش</h3>
+
+        <input id="customerName" type="text" placeholder="نام و نام خانوادگی">
+        <input id="customerPhone" type="tel" placeholder="شماره موبایل">
+        <textarea id="customerAddress" placeholder="آدرس کامل"></textarea>
+
+        <input
+          id="customerPostalCode"
+          type="text"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="کد پستی ۱۰ رقمی"
+        >
+
+        <textarea id="orderDescription" placeholder="توضیحات سفارش (اختیاری)"></textarea>
+
+        <button onclick="submitOrder()">ثبت سفارش</button>
+        <p id="orderMessage"></p>
+      </div>
+
+      <div class="cart-total">
+        مبلغ کل:
+        <strong id="cartTotal">۰ تومان</strong>
+      </div>
+    </div>
+  </div>
+
+  <section class="about">
+    <h2>درباره VEGAS</h2>
+    <p>زیبایی در جزئیات است.</p>
+  </section>
+
+  <footer>© VEGAS فروشگاه آنلاین کیف</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
